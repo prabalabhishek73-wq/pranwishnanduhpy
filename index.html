@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nandhu</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --ink: #221f1c;
+      --muted: #6e655d;
+      --accent: #c85a32;
+      --soft: #f2e8dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #fffaf2, var(--bg));
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid #eadfd2;
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 18px 45px rgba(34, 31, 28, 0.08);
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font: 600 12px/1 system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 6px;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 600;
+    }
+
+    .sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font: 400 15px/1.5 system-ui, sans-serif;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid #ece2d6;
+      border-radius: 14px;
+      padding: 14px 8px;
+    }
+
+    .num {
+      display: block;
+      font: 700 clamp(1.4rem, 4vw, 1.9rem)/1.1 system-ui, sans-serif;
+      color: var(--accent);
+    }
+
+    .lbl {
+      display: block;
+      margin-top: 5px;
+      font: 500 11px/1 system-ui, sans-serif;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .note {
+      background: #fffaf4;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px 18px;
+      text-align: left;
+    }
+
+    .note-label {
+      margin: 0 0 8px;
+      font: 600 12px/1 system-ui, sans-serif;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .note-text {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.6;
+    }
+
+    .foot {
+      margin-top: 18px;
+      font: 400 13px/1.4 system-ui, sans-serif;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag" id="badge">Countdown</span>
+    <h1 id="heading">Counting down</h1>
+    <p class="sub" id="subheading">Har din ek chhota sa note.</p>
+
+    <section class="timer" aria-label="Birthday countdown">
+      <div class="box"><span class="num" id="days">00</span><span class="lbl">Days</span></div>
+      <div class="box"><span class="num" id="hours">00</span><span class="lbl">Hours</span></div>
+      <div class="box"><span class="num" id="mins">00</span><span class="lbl">Mins</span></div>
+      <div class="box"><span class="num" id="secs">00</span><span class="lbl">Secs</span></div>
+    </section>
+
+    <section class="note">
+      <p class="note-label" id="noteLabel">Aaj ka message</p>
+      <p class="note-text" id="noteText"></p>
+    </section>
+
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <script>
+    const CONFIG = {
+      name: "Nandhu",
+      birthdayMonth: 12,
+      birthdayDay: 21,
+      birthdayMessage: "Happy Birthday, Nandhu. Aaj ke din bas itna—tumhari presence cheezon ko halka aur behtar bana deti hai.",
+      dailyMessages: [
+        "10 Dec: Shuruat simple rakhte hain—aaj bas yeh yaad rakhna ki kuch log bina koshish ke din achha kar dete hain.",
+        "11 Dec: Tumhari sabse achhi baat yeh hai ki baat karne me natak nahi lagta.",
+        "12 Dec: Har din productive hona zaroori nahi; kabhi-kabhi sirf saans lena bhi kaafi hota hai.",
+        "13 Dec: Kuch logon ke saath chup rehna bhi ajeeb nahi lagta. Rare cheez hai.",
+        "14 Dec: Agar dimaag zyada bhaag raha ho, toh aaj ek cheez kal par chhod dena.",
+        "15 Dec: Aadha countdown nikal gaya—abhi bhi koi bada bhashan nahi, bas ek chhota sa hello.",
+        "16 Dec: Jitna tum khud ko judge karti ho, duniya utni sakht nahi hoti.",
+        "17 Dec: Tumhari chhoti-chhoti baatein aksar zyada der tak yaad reh jaati hain.",
+        "18 Dec: Teen din baaki. Aaj apne liye kuch bina wajah achha kar lena.",
+        "19 Dec: Jo cheezein tumhe alag banati hain, unhe smooth karne ki zaroorat nahi.",
+        "20 Dec: Bas ek din aur. Kal koi gyaan nahi, sirf birthday."
+      ]
+    };
+
+    function getTargetDate(now) {
+      let target = new Date(now.getFullYear(), CONFIG.birthdayMonth - 1, CONFIG.birthdayDay, 0, 0, 0);
+      const isToday =
+        now.getMonth() === CONFIG.birthdayMonth - 1 &&
+        now.getDate() === CONFIG.birthdayDay;
+
+      if (isToday) return { target, isToday: true };
+      if (target <= now) {
+        target = new Date(now.getFullYear() + 1, CONFIG.birthdayMonth - 1, CONFIG.birthdayDay, 0, 0, 0);
+      }
+      return { target, isToday: false };
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function update() {
+      const now = new Date();
+      const { target, isToday } = getTargetDate(now);
+
+      document.getElementById("heading").textContent = isToday
+        ? `Happy Birthday, ${CONFIG.name}`
+        : `${CONFIG.name} ke birthday me`;
+
+      if (isToday) {
+        document.getElementById("badge").textContent = "Aaj ka din";
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("mins").textContent = "00";
+        document.getElementById("secs").textContent = "00";
+        document.getElementById("noteLabel").textContent = "Birthday note";
+        document.getElementById("noteText").textContent = CONFIG.birthdayMessage;
+        document.getElementById("foot").textContent = "Aaj countdown khatam.";
+        return;
+      }
+
+      const diff = Math.max(0, target - now);
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      document.getElementById("days").textContent = pad(days);
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("mins").textContent = pad(mins);
+      document.getElementById("secs").textContent = pad(secs);
+
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startOfTarget = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+      const daysLeft = Math.round((startOfTarget - startOfToday) / 86400000);
+
+      const msgs = CONFIG.dailyMessages;
+      const indexFromEnd = msgs.length - daysLeft;
+      const picked =
+        indexFromEnd >= 0 && indexFromEnd < msgs.length
+          ? msgs[indexFromEnd]
+          : msgs[daysLeft % msgs.length];
+
+      document.getElementById("badge").textContent = `${daysLeft} din baaki`;
+      document.getElementById("noteLabel").textContent = now.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short"
+      });
+      document.getElementById("noteText").textContent = picked;
+      document.getElementById("foot").textContent = "Kal raat 12 baje naya note khulega.";
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
