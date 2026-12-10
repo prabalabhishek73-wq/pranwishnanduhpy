@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prabal Wish Shaktimaan Happy Birthday </title>
+  <title>Prabal Wish Shaktimaan Happy Birthday</title>
   <style>
     :root {
       --bg: #faf6f0;
@@ -12,6 +12,14 @@
       --muted: #6e655d;
       --accent: #c85a32;
       --soft: #f2e8dc;
+      --line: #eadfd2;
+    }
+
+    body.birthday-mode {
+      --bg: #fff5ea;
+      --accent: #b8422a;
+      --soft: #fae1d2;
+      --line: #efd5c6;
     }
 
     * { box-sizing: border-box; }
@@ -21,7 +29,7 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: 24px 16px;
       background: radial-gradient(circle at top, #fffaf2, var(--bg));
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
@@ -31,9 +39,9 @@
       width: 100%;
       max-width: 540px;
       background: var(--card);
-      border: 1px solid #eadfd2;
+      border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 32px 26px;
+      padding: 30px 24px;
       box-shadow: 0 18px 45px rgba(34, 31, 28, 0.08);
       text-align: center;
     }
@@ -51,26 +59,48 @@
 
     h1 {
       margin: 14px 0 6px;
-      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-size: clamp(1.55rem, 4vw, 2.05rem);
       font-weight: 600;
+      line-height: 1.3;
     }
 
     .sub {
-      margin: 0 0 24px;
+      margin: 0 0 18px;
       color: var(--muted);
       font: 400 15px/1.5 system-ui, sans-serif;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #e6dacb;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dot.done { background: #dfb09a; }
+    .dot.today {
+      background: var(--accent);
+      transform: scale(1.25);
     }
 
     .timer {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .box {
       background: var(--bg);
-      border: 1px solid #ece2d6;
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px 8px;
     }
@@ -99,7 +129,7 @@
     }
 
     .note-label {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font: 600 12px/1 system-ui, sans-serif;
       color: var(--accent);
       letter-spacing: 0.06em;
@@ -109,21 +139,120 @@
     .note-text {
       margin: 0;
       font-size: 1.12rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .foot {
-      margin-top: 18px;
+    .reveal-btn {
+      width: 100%;
+      border: 1px dashed var(--accent);
+      background: #ffffff;
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font: 600 14px/1.3 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .reveal-btn:hover { background: var(--soft); }
+
+    .plans {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .plans-title {
+      margin: 0 0 10px;
+      font: 600 12px/1.2 system-ui, sans-serif;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .plan-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .plan-btn {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font: 500 13px/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .plan-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .plan-status {
+      margin: 10px 0 0;
       font: 400 13px/1.4 system-ui, sans-serif;
       color: var(--muted);
     }
+
+    .archive {
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .archive summary {
+      cursor: pointer;
+      font: 600 13px/1.4 system-ui, sans-serif;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .archive-list {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .archive-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .archive-date {
+      display: block;
+      margin-bottom: 4px;
+      font: 600 11px/1 system-ui, sans-serif;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .archive-msg {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .foot {
+      margin: 18px 0 0;
+      font: 400 13px/1.4 system-ui, sans-serif;
+      color: var(--muted);
+    }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <main class="card">
     <span class="tag" id="badge">Countdown</span>
-    <h1 id="heading">Counting down</h1>
-    <p class="sub" id="subheading">Har din ek chhota sa note.</p>
+    <h1 id="heading">Prabal Wish Shaktimaan Happy Birthday</h1>
+    <p class="sub" id="subheading">हर दिन एक छोटा सा नोट।</p>
+
+    <div class="dots" id="dots" aria-label="Countdown progress"></div>
 
     <section class="timer" aria-label="Birthday countdown">
       <div class="box"><span class="num" id="days">00</span><span class="lbl">Days</span></div>
@@ -133,33 +262,55 @@
     </section>
 
     <section class="note">
-      <p class="note-label" id="noteLabel">Aaj ka message</p>
-      <p class="note-text" id="noteText"></p>
+      <p class="note-label" id="noteLabel">आज का नोट</p>
+      <button type="button" class="reveal-btn" id="revealBtn">आज का लिफ़ाफ़ा खोलो</button>
+      <p class="note-text hidden" id="noteText"></p>
+
+      <div class="plans hidden" id="plansBox">
+        <p class="plans-title">आज के लिए एक प्लान चुनो</p>
+        <div class="plan-row" id="planRow"></div>
+        <p class="plan-status" id="planStatus">जो मूड हो, उस पर टैप करो।</p>
+      </div>
     </section>
+
+    <details class="archive hidden" id="archiveBox">
+      <summary id="archiveSummary">बीते दिनों के नोट्स</summary>
+      <div class="archive-list" id="archiveList"></div>
+    </details>
 
     <p class="foot" id="foot"></p>
   </main>
 
   <script>
     const CONFIG = {
-      name: "Nandhu",
+      name: "Nandu",
+      countdownHeading: "Prabal Wish Shaktimaan Happy Birthday",
       birthdayMonth: 12,
       birthdayDay: 21,
-      birthdayMessage: "Happy Birthday, Nandhu. Aaj ke din bas itna—tumhari presence cheezon ko halka aur behtar bana deti hai.",
+      birthdayHeading: "Happy Birthday mera bachcha",
+      birthdayMessage: "Happy Birthday mera bachcha. दुनिया के लिए तुम शक्तिमान सही, मेरे लिए बस वही इंसान हो जिसके पास आकर शोर कम हो जाता है।",
+      birthdayPlans: [
+        "शाम की चाय",
+        "लंबी ड्राइव",
+        "शांति से डिनर",
+        "बस आराम"
+      ],
       dailyMessages: [
-        "10 Dec: Shuruat simple rakhte hain—aaj bas yeh yaad rakhna ki kuch log bina koshish ke din achha kar dete hain.",
-        "11 Dec: Tumhari sabse achhi baat yeh hai ki baat karne me natak nahi lagta.",
-        "12 Dec: Har din productive hona zaroori nahi; kabhi-kabhi sirf saans lena bhi kaafi hota hai.",
-        "13 Dec: Kuch logon ke saath chup rehna bhi ajeeb nahi lagta. Rare cheez hai.",
-        "14 Dec: Agar dimaag zyada bhaag raha ho, toh aaj ek cheez kal par chhod dena.",
-        "15 Dec: Aadha countdown nikal gaya—abhi bhi koi bada bhashan nahi, bas ek chhota sa hello.",
-        "16 Dec: Jitna tum khud ko judge karti ho, duniya utni sakht nahi hoti.",
-        "17 Dec: Tumhari chhoti-chhoti baatein aksar zyada der tak yaad reh jaati hain.",
-        "18 Dec: Teen din baaki. Aaj apne liye kuch bina wajah achha kar lena.",
-        "19 Dec: Jo cheezein tumhe alag banati hain, unhe smooth karne ki zaroorat nahi.",
-        "20 Dec: Bas ek din aur. Kal koi gyaan nahi, sirf birthday."
+        { label: "10 Dec", text: "शक्तिमान भी हर वक्त दुनिया नहीं बचाता—आज तुम भी सब ठीक करने की ज़िद छोड़ दो।" },
+        { label: "11 Dec", text: "तुम्हारी सबसे अच्छी बात यह है कि हँसी बनावटी नहीं होती, और गुस्सा भी देर तक टिकता नहीं।" },
+        { label: "12 Dec", text: "भीड़ में मज़बूत दिखना आसान है; मुझे तुम्हारा वह हिस्सा ज़्यादा पसंद है जो थककर सच बोल देता है।" },
+        { label: "13 Dec", text: "कुछ लोग कमरा भर देते हैं, कुछ लोग दिमाग शांत कर देते हैं। तुम दूसरी वाली क़िस्म हो।" },
+        { label: "14 Dec", text: "अगर आज छोटी बात भी भारी लगे, तो याद रखना—बड़े हीरो भी बीच-बीच में चाय पीते हैं।" },
+        { label: "15 Dec", text: "आधा काउंटडाउन निकल गया। न कोई बड़ा भाषण, न नसीहत—बस यह कि तुम्हारा होना अच्छा लगता है।" },
+        { label: "16 Dec", text: "तुम जितना खुद को तौलती हो, उतनी सख़्त कसौटी की ज़रूरत नहीं। अधूरे दिन भी पूरे होते हैं।" },
+        { label: "17 Dec", text: "तुम्हारी कही हुई छोटी-छोटी बातें बाद में अचानक याद आती हैं, और चेहरे पर बेवजह हँसी रह जाती है।" },
+        { label: "18 Dec", text: "तीन दिन बाकी। आज किसी और की उम्मीद नहीं, बस अपनी पसंद का एक घंटा बचाकर रखना।" },
+        { label: "19 Dec", text: "जो तेज़-तर्रार, ज़िद्दी और थोड़ी अजीब आदतें हैं—उन्हें सँवारने मत बैठना, वही तुम हो।" },
+        { label: "20 Dec", text: "बस एक दिन और। आज केप उतारकर रख दो—कल कोई इम्तिहान नहीं, सिर्फ़ तुम्हारा दिन है।" }
       ]
     };
+
+    let lastDayKey = "";
 
     function getTargetDate(now) {
       let target = new Date(now.getFullYear(), CONFIG.birthdayMonth - 1, CONFIG.birthdayDay, 0, 0, 0);
@@ -178,23 +329,128 @@
       return String(n).padStart(2, "0");
     }
 
+    function renderDots(total, activeIndex, isToday) {
+      const wrap = document.getElementById("dots");
+      wrap.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        if (isToday || i < activeIndex) dot.classList.add("done");
+        else if (i === activeIndex) dot.classList.add("today");
+        wrap.appendChild(dot);
+      }
+    }
+
+    function renderArchive(items) {
+      const box = document.getElementById("archiveBox");
+      const list = document.getElementById("archiveList");
+      const summary = document.getElementById("archiveSummary");
+
+      if (!items.length) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      summary.textContent = `बीते दिनों के नोट्स (${items.length})`;
+      list.innerHTML = "";
+
+      items.slice().reverse().forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "archive-item";
+
+        const dateEl = document.createElement("span");
+        dateEl.className = "archive-date";
+        dateEl.textContent = item.label;
+
+        const msgEl = document.createElement("p");
+        msgEl.className = "archive-msg";
+        msgEl.textContent = item.text;
+
+        card.appendChild(dateEl);
+        card.appendChild(msgEl);
+        list.appendChild(card);
+      });
+    }
+
+    function setupPlans() {
+      const row = document.getElementById("planRow");
+      const status = document.getElementById("planStatus");
+      const saved = localStorage.getItem("nandu_bday_plan") || "";
+      row.innerHTML = "";
+
+      CONFIG.birthdayPlans.forEach((plan) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "plan-btn" + (saved === plan ? " active" : "");
+        btn.textContent = plan;
+        btn.addEventListener("click", () => {
+          localStorage.setItem("nandu_bday_plan", plan);
+          row.querySelectorAll(".plan-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          status.textContent = `पक्का: "${plan}" — स्क्रीनशॉट भेज देना।`;
+        });
+        row.appendChild(btn);
+      });
+
+      if (saved) {
+        status.textContent = `पक्का: "${saved}" — स्क्रीनशॉट भेज देना।`;
+      }
+    }
+
+    function setupEnvelope(dayKey, isToday) {
+      const btn = document.getElementById("revealBtn");
+      const noteText = document.getElementById("noteText");
+      const storageKey = `nandu_opened_${dayKey}`;
+      const alreadyOpen = localStorage.getItem(storageKey) === "1";
+
+      btn.textContent = isToday ? "बर्थडे नोट खोलो" : "आज का लिफ़ाफ़ा खोलो";
+
+      if (alreadyOpen) {
+        btn.classList.add("hidden");
+        noteText.classList.remove("hidden");
+      } else {
+        btn.classList.remove("hidden");
+        noteText.classList.add("hidden");
+      }
+
+      btn.onclick = () => {
+        localStorage.setItem(storageKey, "1");
+        btn.classList.add("hidden");
+        noteText.classList.remove("hidden");
+      };
+    }
+
     function update() {
       const now = new Date();
       const { target, isToday } = getTargetDate(now);
+      const dayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
 
+      document.body.classList.toggle("birthday-mode", isToday);
       document.getElementById("heading").textContent = isToday
-        ? `Happy Birthday, ${CONFIG.name}`
-        : `${CONFIG.name} ke birthday me`;
+        ? CONFIG.birthdayHeading
+        : CONFIG.countdownHeading;
+
+      const msgs = CONFIG.dailyMessages;
 
       if (isToday) {
-        document.getElementById("badge").textContent = "Aaj ka din";
+        document.getElementById("badge").textContent = "आज का दिन";
         document.getElementById("days").textContent = "00";
         document.getElementById("hours").textContent = "00";
         document.getElementById("mins").textContent = "00";
         document.getElementById("secs").textContent = "00";
-        document.getElementById("noteLabel").textContent = "Birthday note";
+        document.getElementById("noteLabel").textContent = "21 Dec";
         document.getElementById("noteText").textContent = CONFIG.birthdayMessage;
-        document.getElementById("foot").textContent = "Aaj countdown khatam.";
+        document.getElementById("plansBox").classList.remove("hidden");
+        document.getElementById("foot").textContent = "आज काउंटडाउन ख़त्म।";
+
+        if (lastDayKey !== dayKey) {
+          lastDayKey = dayKey;
+          renderDots(msgs.length, msgs.length, true);
+          renderArchive(msgs);
+          setupPlans();
+          setupEnvelope(dayKey, true);
+        }
         return;
       }
 
@@ -214,20 +470,25 @@
       const startOfTarget = new Date(target.getFullYear(), target.getMonth(), target.getDate());
       const daysLeft = Math.round((startOfTarget - startOfToday) / 86400000);
 
-      const msgs = CONFIG.dailyMessages;
-      const indexFromEnd = msgs.length - daysLeft;
-      const picked =
-        indexFromEnd >= 0 && indexFromEnd < msgs.length
-          ? msgs[indexFromEnd]
-          : msgs[daysLeft % msgs.length];
+      const rawIndex = msgs.length - daysLeft;
+      const activeIndex =
+        rawIndex >= 0 && rawIndex < msgs.length
+          ? rawIndex
+          : daysLeft % msgs.length;
+      const picked = msgs[activeIndex];
 
-      document.getElementById("badge").textContent = `${daysLeft} din baaki`;
-      document.getElementById("noteLabel").textContent = now.toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short"
-      });
-      document.getElementById("noteText").textContent = picked;
-      document.getElementById("foot").textContent = "Kal raat 12 baje naya note khulega.";
+      document.getElementById("badge").textContent = `${daysLeft} दिन बाकी`;
+      document.getElementById("noteLabel").textContent = picked.label;
+      document.getElementById("noteText").textContent = picked.text;
+      document.getElementById("plansBox").classList.add("hidden");
+      document.getElementById("foot").textContent = "कल रात 12 बजे नया लिफ़ाफ़ा खुलेगा।";
+
+      if (lastDayKey !== dayKey) {
+        lastDayKey = dayKey;
+        renderDots(msgs.length, activeIndex, false);
+        renderArchive(rawIndex > 0 ? msgs.slice(0, Math.min(rawIndex, msgs.length)) : []);
+        setupEnvelope(dayKey, false);
+      }
     }
 
     update();
